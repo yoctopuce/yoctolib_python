@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # *********************************************************************
 # *
-# * $Id: yocto_api.py version 2.1.16695 (build 76695) $
+# * $Id: yocto_api.py version 2.1.16772 (build 76772) $
 # *
 # * High-level programming interface, common to all modules
 # *
@@ -59,19 +59,29 @@ from ctypes import *
 #  PYTHON 2.x VS PYTHON 3.x compatibility check
 #
 
+#fixme: test in 2.7
 def YRelTickCountPython2x(dt):
     td = dt - datetime.datetime(1970, 1, 1)
     return int(round((td.seconds + td.days * 24 * 3600 * 1000) + td.microseconds / 1000))
 
 
 def YRelTickCountPython3x(dt):
-    td = dt - datetime.datetime(1970, 1, 1)
+    td = dt - datetime.datetime(1970, 1, 1, tzinfo=datetime.timezone.utc)
     return int(round(td.total_seconds() * 1000.0))
+
+
+def YFromTimeStampPython2x(t):
+    return datetime.datetime.fromtimestamp(t)
+
+def YFromTimeStampPython3x(t):
+    return datetime.datetime.fromtimestamp(t, tz=datetime.timezone.utc)
 
 if sys.version_info < (3, 0):
     YRelTickCount = YRelTickCountPython2x
+    YFromTimeStamp = YFromTimeStampPython2x
 else:
     YRelTickCount = YRelTickCountPython3x
+    YFromTimeStamp = YFromTimeStampPython3x
 
 # Ugly global var for Python 2 compatibility
 yLogFct = None
@@ -226,7 +236,7 @@ class YJSONString(YJSONContent):
             else:
                 res += c
         res += '"'
-        return bytearray(res,YAPI.DefaultEncoding)
+        return bytearray(res, YAPI.DefaultEncoding)
 
     def getString(self):
         return self._stringValue
@@ -279,9 +289,9 @@ class YJSONNumber(YJSONContent):
 
     def toJSON(self):
         if self._isFloat:
-            return bytearray(str(self._doubleValue),YAPI.DefaultEncoding)
+            return bytearray(str(self._doubleValue), YAPI.DefaultEncoding)
         else:
-            return bytearray(str(self._intValue),YAPI.DefaultEncoding)
+            return bytearray(str(self._intValue), YAPI.DefaultEncoding)
 
     def getLong(self):
         if self._isFloat:
@@ -441,7 +451,7 @@ class YJSONArray(YJSONContent):
             sep = ","
 
         res += ']'
-        return bytearray(res,YAPI.DefaultEncoding)
+        return bytearray(res, YAPI.DefaultEncoding)
 
     def toString(self):
         res = '['
@@ -629,7 +639,7 @@ class YJSONObject(YJSONContent):
             res += (subres).decode(YAPI.DefaultEncoding)
             sep = ","
         res += '}'
-        return bytearray(res,YAPI.DefaultEncoding)
+        return bytearray(res, YAPI.DefaultEncoding)
 
     def toString(self):
         res = '{'
@@ -1017,7 +1027,7 @@ class YAPI:
     YOCTO_API_VERSION_STR = "2.1"
     YOCTO_API_VERSION_BCD = 0x0200
 
-    YOCTO_API_BUILD_NO = "76695"
+    YOCTO_API_BUILD_NO = "76772"
     YOCTO_DEFAULT_PORT = 4444
     YOCTO_VENDORID = 0x24e0
     YOCTO_DEVID_FACTORYBOOT = 1
@@ -1877,7 +1887,8 @@ class YAPI:
         # for python, since some implementations don't support 64bits integers
         # GetTickCount returns a datetime object instead of a u64
         # noinspection PyUnresolvedReferences
-        return datetime.datetime.today()
+        t = time.time()
+        return YFromTimeStamp(t)
 
     @staticmethod
     def SetTraceFile(filename):
@@ -2560,7 +2571,7 @@ class YAPI:
             YAPI.yloadYapiCDLL()
         YAPI.apiGetAPIVersion(version, date)
         # noinspection PyTypeChecker
-        return "2.1.16695 (" + version.value + ")"
+        return "2.1.16772 (" + version.value + ")"
 
     @staticmethod
     def InitAPI(mode, errmsg=None):
@@ -3714,9 +3725,9 @@ class YMeasure(object):
         self._avgVal = avgVal
         self._maxVal = maxVal
         rounded = int(start * 100 + 0.5)
-        self._start_datetime = datetime.datetime.fromtimestamp(rounded / 100.0)
+        self._start_datetime = YFromTimeStamp(rounded / 100.0)
         rounded = int(end * 100 + 0.5)
-        self._end_datetime = datetime.datetime.fromtimestamp(rounded / 100.0)
+        self._end_datetime = YFromTimeStamp(rounded / 100.0)
 
     def get_startTimeUTC_asDatetime(self):
         """
@@ -4578,7 +4589,7 @@ class YConsolidatedDataSet(object):
 class YDevice:
     def __init__(self, devdesc):
         self._devdescr = devdesc
-        self._cacheStamp = datetime.datetime(year=1970, month=1, day=1)
+        self._cacheStamp = YFromTimeStamp(86400)
         self._cacheJson = None
         self._functions = []
         self._rootdevice = ""
@@ -4744,7 +4755,7 @@ class YDevice:
 
     def clearCache(self):
         self._cacheJson = None
-        self._cacheStamp = datetime.datetime(year=1970, month=1, day=1)
+        self._cacheStamp = YFromTimeStamp(0)
 
     # noinspection PyTypeChecker,PyTypeChecker,PyTypeChecker
     def getFunctions(self, functionsRef, errmsgRef=None):
@@ -5075,7 +5086,7 @@ class YFunction(object):
         self._logicalName = YFunction.LOGICALNAME_INVALID
         self._advertisedValue = YFunction.ADVERTISEDVALUE_INVALID
         self._valueCallbackFunction = None
-        self._cacheExpiration = datetime.datetime.fromtimestamp(86400)
+        self._cacheExpiration = YFromTimeStamp(86400)
         self._serial = ''
         self._funId = ''
         self._hwId = ''
@@ -5281,7 +5292,7 @@ class YFunction(object):
                 self._throw(res, errmsgRef.value)
                 return res
 
-        if self._cacheExpiration != datetime.datetime.fromtimestamp(86400):
+        if self._cacheExpiration != YFromTimeStamp(86400):
             self._cacheExpiration = YAPI.GetTickCount()
 
         return YAPI.SUCCESS
@@ -5406,11 +5417,10 @@ class YFunction(object):
         jobj.parse()
         return jobj.getInt()
 
-
     # noinspection PyMethodMayBeStatic
     def _get_json_path(self, json, path):
         errbuf = ctypes.create_string_buffer(YAPI.YOCTO_ERRMSG_LEN)
-        ba = bytearray(path,YAPI.DefaultEncoding)
+        ba = bytearray(path, YAPI.DefaultEncoding)
         path_data = ctypes.create_string_buffer(bytes(ba))
         json_data = ctypes.create_string_buffer(bytes(json))
         reply_c = POINTER(ctypes.c_ubyte)()
@@ -5426,7 +5436,7 @@ class YFunction(object):
 
     def _decode_json_string(self, json):
         if isinstance(json, str):
-            json = bytearray(json,YAPI.DefaultEncoding)
+            json = bytearray(json, YAPI.DefaultEncoding)
         json_data = ctypes.create_string_buffer(bytes(json))
         buffer = ctypes.create_string_buffer(len(json))
         res = YAPI._yapiJsonDecodeString(json_data, buffer)
@@ -6172,7 +6182,7 @@ class YModule(YFunction):
         On failure, throws an exception or returns YModule.PRODUCTNAME_INVALID.
         """
         # res
-        if self._cacheExpiration == datetime.datetime.fromtimestamp(86400):
+        if self._cacheExpiration == YFromTimeStamp(86400):
             if self.load(YAPI._yapiContext.GetCacheValidity()) != YAPI.SUCCESS:
                 return YModule.PRODUCTNAME_INVALID
         res = self._productName
@@ -6187,7 +6197,7 @@ class YModule(YFunction):
         On failure, throws an exception or returns YModule.SERIALNUMBER_INVALID.
         """
         # res
-        if self._cacheExpiration == datetime.datetime.fromtimestamp(86400):
+        if self._cacheExpiration == YFromTimeStamp(86400):
             if self.load(YAPI._yapiContext.GetCacheValidity()) != YAPI.SUCCESS:
                 return YModule.SERIALNUMBER_INVALID
         res = self._serialNumber
@@ -6202,7 +6212,7 @@ class YModule(YFunction):
         On failure, throws an exception or returns YModule.PRODUCTID_INVALID.
         """
         # res
-        if self._cacheExpiration == datetime.datetime.fromtimestamp(86400):
+        if self._cacheExpiration == YFromTimeStamp(86400):
             if self.load(YAPI._yapiContext.GetCacheValidity()) != YAPI.SUCCESS:
                 return YModule.PRODUCTID_INVALID
         res = self._productId
@@ -6218,7 +6228,7 @@ class YModule(YFunction):
         On failure, throws an exception or returns YModule.PRODUCTRELEASE_INVALID.
         """
         # res
-        if self._cacheExpiration == datetime.datetime.fromtimestamp(86400):
+        if self._cacheExpiration == YFromTimeStamp(86400):
             if self.load(YAPI._yapiContext.GetCacheValidity()) != YAPI.SUCCESS:
                 return YModule.PRODUCTRELEASE_INVALID
         res = self._productRelease
@@ -7777,9 +7787,9 @@ class YModule(YFunction):
 #--- (end of generated code: YModule functions)
 
 class YCalibCtx(object):
-    def __init__(self, calibStr, handler ,caltyp, calpar, calraw, calref):
-        self.src =calibStr
-        self.hdl =handler
+    def __init__(self, calibStr, handler, caltyp, calpar, calraw, calref):
+        self.src = calibStr
+        self.hdl = handler
         self.typ = caltyp
         self.par = calpar
         self.raw = calraw

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # ********************************************************************
 #
-#  $Id: yocto_hubport.py version 2.1.16695 (build 76695) $
+#  $Id: yocto_hubport.py version 2.1.16772 (build 76772) $
 #
 #  Implements yFindHubPort(), the high-level API for HubPort functions
 #

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # ********************************************************************
 #
-#  $Id: yocto_spiport.py version 2.1.16695 (build 76695) $
+#  $Id: yocto_spiport.py version 2.1.16772 (build 76772) $
 #
 #  Implements yFindSpiPort(), the high-level API for SpiPort functions
 #
@@ -382,7 +382,7 @@ class YSpiPort(YFunction):
         On failure, throws an exception or returns YSpiPort.JOBMAXTASK_INVALID.
         """
         # res
-        if self._cacheExpiration == datetime.datetime.fromtimestamp(86400):
+        if self._cacheExpiration == YFromTimeStamp(86400):
             if self.load(YAPI._yapiContext.GetCacheValidity()) != YAPI.SUCCESS:
                 return YSpiPort.JOBMAXTASK_INVALID
         res = self._jobMaxTask
@@ -397,7 +397,7 @@ class YSpiPort(YFunction):
         On failure, throws an exception or returns YSpiPort.JOBMAXSIZE_INVALID.
         """
         # res
-        if self._cacheExpiration == datetime.datetime.fromtimestamp(86400):
+        if self._cacheExpiration == YFromTimeStamp(86400):
             if self.load(YAPI._yapiContext.GetCacheValidity()) != YAPI.SUCCESS:
                 return YSpiPort.JOBMAXSIZE_INVALID
         res = self._jobMaxSize

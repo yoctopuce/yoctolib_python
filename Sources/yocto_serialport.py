@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 #*********************************************************************
 #*
-#* $Id: yocto_serialport.py version 2.1.16695 (build 76695) $
+#* $Id: yocto_serialport.py version 2.1.16772 (build 76772) $
 #*
 #* Implements yFindSerialPort(), the high-level API for SerialPort functions
 #*
@@ -381,7 +381,7 @@ class YSerialPort(YFunction):
         On failure, throws an exception or returns YSerialPort.JOBMAXTASK_INVALID.
         """
         # res
-        if self._cacheExpiration == datetime.datetime.fromtimestamp(86400):
+        if self._cacheExpiration == YFromTimeStamp(86400):
             if self.load(YAPI._yapiContext.GetCacheValidity()) != YAPI.SUCCESS:
                 return YSerialPort.JOBMAXTASK_INVALID
         res = self._jobMaxTask
@@ -396,7 +396,7 @@ class YSerialPort(YFunction):
         On failure, throws an exception or returns YSerialPort.JOBMAXSIZE_INVALID.
         """
         # res
-        if self._cacheExpiration == datetime.datetime.fromtimestamp(86400):
+        if self._cacheExpiration == YFromTimeStamp(86400):
             if self.load(YAPI._yapiContext.GetCacheValidity()) != YAPI.SUCCESS:
                 return YSerialPort.JOBMAXSIZE_INVALID
         res = self._jobMaxSize

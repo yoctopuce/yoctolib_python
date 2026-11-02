@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # ********************************************************************
 #
-#  $Id: yocto_buzzer.py version 2.1.16695 (build 76695) $
+#  $Id: yocto_buzzer.py version 2.1.16772 (build 76772) $
 #
 #  Implements yFindBuzzer(), the high-level API for Buzzer functions
 #
@@ -179,7 +179,7 @@ class YBuzzer(YFunction):
         On failure, throws an exception or returns YBuzzer.PLAYSEQMAXSIZE_INVALID.
         """
         # res
-        if self._cacheExpiration == datetime.datetime.fromtimestamp(86400):
+        if self._cacheExpiration == YFromTimeStamp(86400):
             if self.load(YAPI._yapiContext.GetCacheValidity()) != YAPI.SUCCESS:
                 return YBuzzer.PLAYSEQMAXSIZE_INVALID
         res = self._playSeqMaxSize

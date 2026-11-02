@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # ********************************************************************
 #
-#  $Id: yocto_digitalio.py version 2.1.16695 (build 76695) $
+#  $Id: yocto_digitalio.py version 2.1.16772 (build 76772) $
 #
 #  Implements yFindDigitalIO(), the high-level API for DigitalIO functions
 #
@@ -282,7 +282,7 @@ class YDigitalIO(YFunction):
         On failure, throws an exception or returns YDigitalIO.PORTSIZE_INVALID.
         """
         # res
-        if self._cacheExpiration == datetime.datetime.fromtimestamp(86400):
+        if self._cacheExpiration == YFromTimeStamp(86400):
             if self.load(YAPI._yapiContext.GetCacheValidity()) != YAPI.SUCCESS:
                 return YDigitalIO.PORTSIZE_INVALID
         res = self._portSize

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # ********************************************************************
 #
-#  $Id: yocto_daisychain.py version 2.1.16695 (build 76695) $
+#  $Id: yocto_daisychain.py version 2.1.16772 (build 76772) $
 #
 #  Implements yFindDaisyChain(), the high-level API for DaisyChain functions
 #

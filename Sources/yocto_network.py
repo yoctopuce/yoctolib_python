@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # ********************************************************************
 #
-#  $Id: yocto_network.py version 2.1.16695 (build 76695) $
+#  $Id: yocto_network.py version 2.1.16772 (build 76772) $
 #
 #  Implements yFindNetwork(), the high-level API for Network functions
 #
@@ -253,7 +253,7 @@ class YNetwork(YFunction):
         On failure, throws an exception or returns YNetwork.MACADDRESS_INVALID.
         """
         # res
-        if self._cacheExpiration == datetime.datetime.fromtimestamp(86400):
+        if self._cacheExpiration == YFromTimeStamp(86400):
             if self.load(YAPI._yapiContext.GetCacheValidity()) != YAPI.SUCCESS:
                 return YNetwork.MACADDRESS_INVALID
         res = self._macAddress

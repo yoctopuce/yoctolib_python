@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 #*********************************************************************
 #*
-#* $Id: yocto_display.py version 2.1.16695 (build 76695) $
+#* $Id: yocto_display.py version 2.1.16772 (build 76772) $
 #*
 #* Implements yFindDisplay(), the high-level API for Display functions
 #*
@@ -1126,7 +1126,7 @@ class YDisplay(YFunction):
         On failure, throws an exception or returns YDisplay.DISPLAYWIDTH_INVALID.
         """
         # res
-        if self._cacheExpiration == datetime.datetime.fromtimestamp(86400):
+        if self._cacheExpiration == YFromTimeStamp(86400):
             if self.load(YAPI._yapiContext.GetCacheValidity()) != YAPI.SUCCESS:
                 return YDisplay.DISPLAYWIDTH_INVALID
         res = self._displayWidth
@@ -1141,7 +1141,7 @@ class YDisplay(YFunction):
         On failure, throws an exception or returns YDisplay.DISPLAYHEIGHT_INVALID.
         """
         # res
-        if self._cacheExpiration == datetime.datetime.fromtimestamp(86400):
+        if self._cacheExpiration == YFromTimeStamp(86400):
             if self.load(YAPI._yapiContext.GetCacheValidity()) != YAPI.SUCCESS:
                 return YDisplay.DISPLAYHEIGHT_INVALID
         res = self._displayHeight
@@ -1158,7 +1158,7 @@ class YDisplay(YFunction):
         On failure, throws an exception or returns YDisplay.DISPLAYTYPE_INVALID.
         """
         # res
-        if self._cacheExpiration == datetime.datetime.fromtimestamp(86400):
+        if self._cacheExpiration == YFromTimeStamp(86400):
             if self.load(YAPI._yapiContext.GetCacheValidity()) != YAPI.SUCCESS:
                 return YDisplay.DISPLAYTYPE_INVALID
         res = self._displayType
@@ -1173,7 +1173,7 @@ class YDisplay(YFunction):
         On failure, throws an exception or returns YDisplay.LAYERWIDTH_INVALID.
         """
         # res
-        if self._cacheExpiration == datetime.datetime.fromtimestamp(86400):
+        if self._cacheExpiration == YFromTimeStamp(86400):
             if self.load(YAPI._yapiContext.GetCacheValidity()) != YAPI.SUCCESS:
                 return YDisplay.LAYERWIDTH_INVALID
         res = self._layerWidth
@@ -1188,7 +1188,7 @@ class YDisplay(YFunction):
         On failure, throws an exception or returns YDisplay.LAYERHEIGHT_INVALID.
         """
         # res
-        if self._cacheExpiration == datetime.datetime.fromtimestamp(86400):
+        if self._cacheExpiration == YFromTimeStamp(86400):
             if self.load(YAPI._yapiContext.GetCacheValidity()) != YAPI.SUCCESS:
                 return YDisplay.LAYERHEIGHT_INVALID
         res = self._layerHeight
@@ -1203,7 +1203,7 @@ class YDisplay(YFunction):
         On failure, throws an exception or returns YDisplay.LAYERCOUNT_INVALID.
         """
         # res
-        if self._cacheExpiration == datetime.datetime.fromtimestamp(86400):
+        if self._cacheExpiration == YFromTimeStamp(86400):
             if self.load(YAPI._yapiContext.GetCacheValidity()) != YAPI.SUCCESS:
                 return YDisplay.LAYERCOUNT_INVALID
         res = self._layerCount

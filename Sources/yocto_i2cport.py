@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # ********************************************************************
 #
-#  $Id: yocto_i2cport.py version 2.1.16695 (build 76695) $
+#  $Id: yocto_i2cport.py version 2.1.16772 (build 76772) $
 #
 #  Implements yFindI2cPort(), the high-level API for I2cPort functions
 #
@@ -362,7 +362,7 @@ class YI2cPort(YFunction):
         On failure, throws an exception or returns YI2cPort.JOBMAXTASK_INVALID.
         """
         # res
-        if self._cacheExpiration == datetime.datetime.fromtimestamp(86400):
+        if self._cacheExpiration == YFromTimeStamp(86400):
             if self.load(YAPI._yapiContext.GetCacheValidity()) != YAPI.SUCCESS:
                 return YI2cPort.JOBMAXTASK_INVALID
         res = self._jobMaxTask
@@ -377,7 +377,7 @@ class YI2cPort(YFunction):
         On failure, throws an exception or returns YI2cPort.JOBMAXSIZE_INVALID.
         """
         # res
-        if self._cacheExpiration == datetime.datetime.fromtimestamp(86400):
+        if self._cacheExpiration == YFromTimeStamp(86400):
             if self.load(YAPI._yapiContext.GetCacheValidity()) != YAPI.SUCCESS:
                 return YI2cPort.JOBMAXSIZE_INVALID
         res = self._jobMaxSize

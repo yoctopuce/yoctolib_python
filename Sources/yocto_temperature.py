@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # ********************************************************************
 #
-#  $Id: yocto_temperature.py version 2.1.16695 (build 76695) $
+#  $Id: yocto_temperature.py version 2.1.16772 (build 76772) $
 #
 #  Implements yFindTemperature(), the high-level API for Temperature functions
 #
@@ -204,7 +204,7 @@ class YTemperature(YSensor):
         On failure, throws an exception or returns YTemperature.SIGNALUNIT_INVALID.
         """
         # res
-        if self._cacheExpiration == datetime.datetime.fromtimestamp(86400):
+        if self._cacheExpiration == YFromTimeStamp(86400):
             if self.load(YAPI._yapiContext.GetCacheValidity()) != YAPI.SUCCESS:
                 return YTemperature.SIGNALUNIT_INVALID
         res = self._signalUnit
