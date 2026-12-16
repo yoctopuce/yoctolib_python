@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # ********************************************************************
 #
-#  $Id: yocto_poweroutput.py version 2.1.16772 (build 76772) $
+#  $Id: yocto_poweroutput.py version 2.1.17561 (build 77561) $
 #
 #  Implements yFindPowerOutput(), the high-level API for PowerOutput functions
 #

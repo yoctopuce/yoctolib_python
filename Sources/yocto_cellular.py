@@ -1,6 +1,6 @@
 #*********************************************************************
 #*
-#* $Id: yocto_cellular.py version 2.1.16772 (build 76772) $
+#* $Id: yocto_cellular.py version 2.1.17561 (build 77561) $
 #*
 #* Implements yFindCellular(), the high-level API for Cellular functions
 #*

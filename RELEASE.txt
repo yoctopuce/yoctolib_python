@@ -1,3 +1,8 @@
-PythonV2 v2.1.16772
+PythonV2 v2.1.17561
 
-- Fix cache that does not handle the daylight-saving-time transition correctly
+- Add function to update TLS certificate on VirtualHub-V2
+- Add a section about venv in README.md
+- Update YAPI::DownloadHostCertificate to return only the root CA certificate
+- Embed trusted root certificate
+- Fix missing "WPA:" prefix in YWireless::joinNetwork method
+- Fix chunk decoding

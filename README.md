@@ -90,6 +90,22 @@ from yoctopuce.yocto_temperature import *
 
 ````
 
+## Linux and venv
+
+On recent distributions, pip can no longer be used without venv. A Python venv (virtual environment) is an isolated space where you can install Python packages without affecting the rest of the system. This system was introduced with Python 3.3 to prevent conflicts between different versions of Python and different packages. As a result, you'll need to create a venv (or use one you've already created).
+
+The following command creates a venv in the directory ``~/my_venv``.
+
+```
+python3 -m venv ~/my_venv
+```
+
+And the following command configures your terminal to use this venv.
+```
+source ~/my_venv/bin/activate
+```
+Note that this last command only applies to your current terminal. You must therefore run it in each new terminal or add it to your ``.bashrc`` file.
+
 
 ## More help
 

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # ********************************************************************
 #
-#  $Id: yocto_oscontrol.py version 2.1.16772 (build 76772) $
+#  $Id: yocto_oscontrol.py version 2.1.17561 (build 77561) $
 #
 #  Implements yFindOsControl(), the high-level API for OsControl functions
 #

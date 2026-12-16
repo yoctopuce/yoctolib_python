@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # ********************************************************************
 #
-#  $Id: yocto_temperature.py version 2.1.16772 (build 76772) $
+#  $Id: yocto_temperature.py version 2.1.17561 (build 77561) $
 #
 #  Implements yFindTemperature(), the high-level API for Temperature functions
 #
@@ -84,6 +84,7 @@ class YTemperature(YSensor):
     SENSORTYPE_IR = 15
     SENSORTYPE_RES_PT1000 = 16
     SENSORTYPE_CHANNEL_OFF = 17
+    SENSORTYPE_TYPE_C = 18
     SENSORTYPE_INVALID = -1
     #--- (end of YTemperature definitions)
 
@@ -142,8 +143,8 @@ class YTemperature(YSensor):
         YTemperature.SENSORTYPE_PT100_2WIRES, YTemperature.SENSORTYPE_RES_OHM,
         YTemperature.SENSORTYPE_RES_NTC, YTemperature.SENSORTYPE_RES_LINEAR,
         YTemperature.SENSORTYPE_RES_INTERNAL, YTemperature.SENSORTYPE_IR,
-        YTemperature.SENSORTYPE_RES_PT1000 and YTemperature.SENSORTYPE_CHANNEL_OFF corresponding to the
-        temperature sensor type
+        YTemperature.SENSORTYPE_RES_PT1000, YTemperature.SENSORTYPE_CHANNEL_OFF and
+        YTemperature.SENSORTYPE_TYPE_C corresponding to the temperature sensor type
 
         On failure, throws an exception or returns YTemperature.SENSORTYPE_INVALID.
         """
@@ -169,8 +170,8 @@ class YTemperature(YSensor):
         YTemperature.SENSORTYPE_PT100_2WIRES, YTemperature.SENSORTYPE_RES_OHM,
         YTemperature.SENSORTYPE_RES_NTC, YTemperature.SENSORTYPE_RES_LINEAR,
         YTemperature.SENSORTYPE_RES_INTERNAL, YTemperature.SENSORTYPE_IR,
-        YTemperature.SENSORTYPE_RES_PT1000 and YTemperature.SENSORTYPE_CHANNEL_OFF corresponding to the
-        temperature sensor type
+        YTemperature.SENSORTYPE_RES_PT1000, YTemperature.SENSORTYPE_CHANNEL_OFF and
+        YTemperature.SENSORTYPE_TYPE_C corresponding to the temperature sensor type
 
         @return YAPI.SUCCESS if the call succeeds.
 

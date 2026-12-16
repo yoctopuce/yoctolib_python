@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # *********************************************************************
 # *
-# * $Id: yocto_api.py version 2.1.16772 (build 76772) $
+# * $Id: yocto_api.py version 2.1.17561 (build 77561) $
 # *
 # * High-level programming interface, common to all modules
 # *
@@ -59,7 +59,7 @@ from ctypes import *
 #  PYTHON 2.x VS PYTHON 3.x compatibility check
 #
 
-#fixme: test in 2.7
+# fixme: test in 2.7
 def YRelTickCountPython2x(dt):
     td = dt - datetime.datetime(1970, 1, 1)
     return int(round((td.seconds + td.days * 24 * 3600 * 1000) + td.microseconds / 1000))
@@ -73,8 +73,10 @@ def YRelTickCountPython3x(dt):
 def YFromTimeStampPython2x(t):
     return datetime.datetime.fromtimestamp(t)
 
+
 def YFromTimeStampPython3x(t):
     return datetime.datetime.fromtimestamp(t, tz=datetime.timezone.utc)
+
 
 if sys.version_info < (3, 0):
     YRelTickCount = YRelTickCountPython2x
@@ -106,6 +108,15 @@ class YAPI_Exception(Exception):
         super(YAPI_Exception, self).__init__(errMsg)
         self.errorType = errType
         self.errorMessage = errMsg
+
+
+def ystrcmp(a, b):
+    if a == b:
+        return 0
+    elif a < b:
+        return -1
+    else:
+        return 1
 
 
 # noinspection PyClassHasNoInit
@@ -895,7 +906,7 @@ class YAPIContext(object):
         This delay impacts only the YoctoHubs and VirtualHub
         which are accessible through the network. By default, this delay is of 20000 milliseconds,
         but depending on your network you may want to change this delay,
-        gor example if your network infrastructure is based on a GSM connection.
+        for example if your network infrastructure is based on a GSM connection.
 
         @param networkMsTimeout : the network connection delay in milliseconds.
         @noreturn
@@ -1027,7 +1038,7 @@ class YAPI:
     YOCTO_API_VERSION_STR = "2.1"
     YOCTO_API_VERSION_BCD = 0x0200
 
-    YOCTO_API_BUILD_NO = "76772"
+    YOCTO_API_BUILD_NO = "77561"
     YOCTO_DEFAULT_PORT = 4444
     YOCTO_VENDORID = 0x24e0
     YOCTO_DEVID_FACTORYBOOT = 1
@@ -1797,7 +1808,7 @@ class YAPI:
         This delay impacts only the YoctoHubs and VirtualHub
         which are accessible through the network. By default, this delay is of 20000 milliseconds,
         but depending on your network you may want to change this delay,
-        gor example if your network infrastructure is based on a GSM connection.
+        for example if your network infrastructure is based on a GSM connection.
 
         @param networkMsTimeout : the network connection delay in milliseconds.
         @noreturn
@@ -2571,7 +2582,7 @@ class YAPI:
             YAPI.yloadYapiCDLL()
         YAPI.apiGetAPIVersion(version, date)
         # noinspection PyTypeChecker
-        return "2.1.16772 (" + version.value + ")"
+        return "2.1.17561 (" + version.value + ")"
 
     @staticmethod
     def InitAPI(mode, errmsg=None):
@@ -5783,7 +5794,8 @@ class YFunction(object):
                     YAPI._yapiGetFunctionInfoEx(moddescr, ctypes.byref(devdesc), None, None, None, dname, None,
                                                 errbuff)):
                 if (dname.value).decode(YAPI.DefaultEncoding) != "":
-                    return "%s.%s" % ((dname.value).decode(YAPI.DefaultEncoding), (funcid.value).decode(YAPI.DefaultEncoding))
+                    return "%s.%s" % ((dname.value).decode(YAPI.DefaultEncoding),
+                                      (funcid.value).decode(YAPI.DefaultEncoding))
             return "%s.%s" % ((snum.value).decode(YAPI.DefaultEncoding), (funcid.value).decode(YAPI.DefaultEncoding))
         self._throw(YAPI.DEVICE_NOT_FOUND, errmsgRef.value)
         return self.FRIENDLYNAME_INVALID
